@@ -33,4 +33,24 @@ class StudentController extends Controller
 
         return redirect('/students');
     }
+
+    public function edit($id)
+    {
+        $student = Student::findOrFail($id);
+
+        return view('edit-student', compact('student'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $student = Student::findOrFail($id);
+
+        $student->update([
+            'name' => $request->name,
+            'email' => $request->email,
+            'age' => $request->age
+        ]);
+
+        return redirect('/students');
+    }
 }

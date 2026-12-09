@@ -42,6 +42,7 @@
       <th>Name</th>
       <th>Email</th>
       <th>Age</th>
+      <th>Update</th>
       <th>Action</th>
     </tr>
 
@@ -51,6 +52,7 @@
       <td>{{ $student->name }}</td>
       <td>{{ $student->email }}</td>
       <td>{{ $student->age }}</td>
+      <td><a href="/students/{{ $student->id }}/edit">Edit</a><br></td>
       <td>
         <form action="/students/{{ $student->id }}" method="POST">
 
