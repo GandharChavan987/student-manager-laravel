@@ -16,12 +16,22 @@
     @csrf
 
     <label>Name:</label>
-    <input type="text" name="name">
+    <input type="text" name="name" value="{{ old('name') }}">
+    @error('name')
+    <div style="color: red;">
+      {{ $message }}
+    </div>
+    @enderror
 
     <br><br>
 
     <label>Email:</label>
-    <input type="email" name="email">
+    <input type="email" name="email" value="{{ old('email') }}">
+    @error('email')
+    <div style="color: red;">
+      {{ $message }}
+    </div>
+    @enderror
 
     <br><br>
 
